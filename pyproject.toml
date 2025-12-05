@@ -1,0 +1,48 @@
+[project]
+name = "rag-kb"
+version = "0.0.1"
+description = "A modular knowledge base RAG ingestion & vectorization toolkit"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Xinping Xu", email = "xinping_xu@qq.com" }]
+
+dependencies = ["pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest", "black", "ruff"]
+
+[project.scripts]
+rag-kb = "rag_kb.cli:main"
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+exclude = '''
+(
+  /(
+      \.git
+    | \.mypy_cache
+    | \.venv
+    | build
+    | dist
+    | data
+  )/
+)
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+known_first_party = ["rag_kb"]
+known_third_party = [
+  "langchain",
+  "pydantic",
+  "numpy",
+  "pandas",
+  "qdrant_client",
+]
+skip = [".venv", "build", "dist", "data"]

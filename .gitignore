@@ -1,0 +1,35 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+
+# ---- Virtual Environment ----
+.venv/
+env/
+venv/
+
+# ---- IDE ----
+.vscode/
+.idea/
+
+# ---- MyPy ----
+.mypy_cache/
+
+# ---- Build outputs ----
+build/
+dist/
+*.egg-info/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Project specific ----
+# Vector DB or data dumps (do NOT commit)
+data/
+vector_store/
+
+# Logs
+logs/
+*.log
